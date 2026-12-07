@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Micro Drills 2</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d2330; --muted:#5d6676; --line:#d9d6cc;
+  --accent:#2b4c9b; --accent-ink:#ffffff;
+  --ok:#1f7a3f; --ok-bg:#e3f3e8; --warn:#9a5b00; --warn-bg:#fcefd2; --bad:#b3261e; --bad-bg:#fbe3e0;
+  --field:#fbfaf7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171d; --card:#1c212a; --ink:#e8eaee; --muted:#9aa3b2; --line:#303846;
+    --accent:#7fa2ff; --accent-ink:#0f1624;
+    --ok:#6fd195; --ok-bg:#16301f; --warn:#f2b84b; --warn-bg:#3a2d12; --bad:#ff7b72; --bad-bg:#40191a;
+    --field:#171b22;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171d; --card:#1c212a; --ink:#e8eaee; --muted:#9aa3b2; --line:#303846;
+  --accent:#7fa2ff; --accent-ink:#0f1624;
+  --ok:#6fd195; --ok-bg:#16301f; --warn:#f2b84b; --warn-bg:#3a2d12; --bad:#ff7b72; --bad-bg:#40191a;
+  --field:#171b22;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header{padding:22px 0 8px}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--muted);margin:0;font-size:.95rem}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.pill b{font-variant-numeric:tabular-nums}
+.timer{display:flex;align-items:center;gap:8px;margin-left:auto}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:600;min-width:3.6em;text-align:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:36px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:6px 0 10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:.92rem;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tab .n{opacity:.8;font-variant-numeric:tabular-nums;margin-left:6px;font-size:.82rem}
+.blurb{color:var(--muted);margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+.card.done{border-color:var(--ok)}
+.chead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.num{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctitle{font-weight:650}
+.lvl{margin-left:auto;font-size:.8rem;color:var(--muted)}
+.tick{display:none;color:var(--ok);font-weight:700;font-size:.9rem}
+.card.done .tick{display:inline}
+.task{margin:6px 0 10px}
+.src{border-left:3px solid var(--accent);background:var(--field);padding:8px 12px;margin:8px 0;border-radius:0 8px 8px 0}
+.src small{display:block;color:var(--muted);margin-top:4px}
+table.data{border-collapse:collapse;margin:8px 0;font-size:.92rem;width:100%;max-width:560px}
+table.data th,table.data td{border:1px solid var(--line);padding:4px 8px;text-align:right;font-variant-numeric:tabular-nums}
+table.data thead th{background:var(--field);text-align:right;font-weight:600}
+table.data thead th:first-child,table.data tbody th{text-align:left;font-weight:500}
+.note{color:var(--muted);font-size:.9rem;margin:4px 0}
+ul.plain{margin:6px 0;padding-left:20px}
+textarea{width:100%;min-height:88px;resize:vertical;font:inherit;line-height:1.5;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea:focus{outline:none;border-color:var(--accent)}
+textarea.over{border-color:var(--bad);background:var(--bad-bg)}
+.crow{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.counter{font-weight:700;font-variant-numeric:tabular-nums;border-radius:999px;padding:4px 12px;border:1px solid var(--line);background:var(--field)}
+.counter.idle{color:var(--muted)}
+.counter.low{color:var(--warn);background:var(--warn-bg);border-color:var(--warn)}
+.counter.good{color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}
+.counter.over{color:var(--bad);background:var(--bad-bg);border-color:var(--bad)}
+.msg{font-size:.9rem;color:var(--muted)}
+.msg.over{color:var(--bad);font-weight:600}
+.bar{height:6px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .12s}
+.bar.over i{background:var(--bad)}
+.bar.low i{background:var(--warn)}
+.checks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:3px;font-size:.9rem}
+.checks li{display:flex;gap:8px;align-items:flex-start;color:var(--muted)}
+.checks li .m{flex:0 0 1.2em;font-weight:700}
+.checks li.yes{color:var(--ok)}
+.checks li.no .m{color:var(--bad)}
+.checks li.warn{color:var(--warn)}
+.checks li.warn .m{color:var(--warn)}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.model{margin-top:10px;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;background:var(--field)}
+.model[hidden]{display:none}
+.model p{margin:0 0 6px}
+.model .meta{color:var(--muted);font-size:.88rem}
+footer{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (max-width:520px){
+  .timer{margin-left:0}
+  .lvl{margin-left:0}
+}
+</style>
+</head>
+<body>
+<script src="../assets/nav.js"></script>
+<div class="wrap">
+  <header>
+    <h1>IELTS Micro Drills 2</h1>
+    <p class="sub">Set 2, aimed at the mistakes in your last Task 1: the missing key feature, the short length, apostrophes, articles and tense. Live word counter turns red over the limit. Works offline.</p>
+    <div class="top">
+      <span class="pill">Done <b id="doneCount">0</b> / <b id="totalCount">0</b></span>
+      <span class="pill">Words are counted as a marker would: every group of characters between spaces, numbers included.</span>
+      <span class="timer">
+        <span class="t" id="timerText" aria-live="off">00:00</span>
+        <button class="btn" id="timerBtn" type="button">Start timer</button>
+        <button class="btn" id="timerReset" type="button">Reset</button>
+      </span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Exercise types"></nav>
+  <p class="blurb" id="blurb"></p>
+  <main id="list"></main>
+
+  <footer>Checks are mechanical (figures, key words, banned errors). A green tick means you passed the checks, not that the sentence is perfect. Orange ! lines flag slips you have made before (apostrophes, typos, capitals). They do not block the tick, but fix them. Compare with the model answer after you try.</footer>
+</div>
+
+<script>
+const tbl = (head, rows) =>
+  '<table class="data"><thead><tr>' + head.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+  rows.map(r => '<tr>' + r.map((c, i) => (i === 0 ? '<th scope="row">' + c + '</th>' : '<td>' + c + '</td>')).join('') + '</tr>').join('') +
+  '</tbody></table>';
+
+const T_INTERNET = tbl(['% of people using the internet', '2010', '2020'], [
+  ['Japan', 78, 93], ['Germany', 82, 92], ['Brazil', 41, 81], ['India', 10, 47], ['Nigeria', 11, 36]]);
+const T_TEENS = tbl(['Hours per week, teenagers', '2000', '2005', '2010', '2015', '2020'], [
+  ['Watching TV', 18, 17, 15, 11, 8], ['Playing video games', 4, 7, 9, 12, 14], ['Sport', 7, 7, 8, 7, 7], ['Reading', 6, 5, 4, 3, 3]]);
+const T_FIXED = tbl(['Fixed-line subscriptions per 100 people', '2005', '2010', '2015'], [
+  ['UK', 58, 56, 52], ['Uruguay', 32, 28, 33], ['India', 5, 4, 3], ['Eritrea', 1, 2, 3]]);
+const T_MOBILE = tbl(['Mobile subscriptions per 100 people', '2005', '2010', '2015'], [
+  ['UK', 102, 127, 127], ['Uruguay', 37, 137, 152], ['India', 9, 31, 82], ['Eritrea', 6, 8, 11]]);
+const T_ENERGY = tbl(['Share of energy used (%)', '1990', '2020'], [
+  ['Coal', 38, 9], ['Oil', 27, 12], ['Gas', 20, 36], ['Nuclear', 10, 14], ['Renewables', 5, 29]]) +
+  '<p class="note">Total energy used: 480 million tonnes of oil equivalent in 1990, 520 million in 2020.</p>';
+const MAP_TXT = '<ul class="plain"><li><b>2000:</b> station in the west beside the railway; Main Street runs east to the river; factory beside the river, north of Main Street; large farmland to the north; houses, a school and a park to the south.</li>' +
+  '<li><b>2025:</b> factory replaced by apartments; footpath along the river bank; eastern half of the farmland replaced by a shopping centre and car park, linked to Main Street by a new road; new car park beside the station; school extended, houses area slightly smaller; park, railway and Main Street unchanged.</li></ul>';
+
+const NUM = n => ({ l: 'Includes ' + n, re: new RegExp('(^|[^0-9.,])' + n + '([^0-9]|$)') });
+const OVERTAKE = /overtook|overtaking|overtake|surpass|exceed|passed|took over|taken over/i;
+const OVERALL = { l: 'Starts with "Overall"', re: /^\s*overall/i };
+const NO_NUMS = { l: 'No numbers', re: /\d/ };
+
+// Slips he has made before. They show an orange warning but never block the green tick.
+const SLIPS = [
+  { l: 'Apostrophe missing? (Japan\'s, Germany\'s, coal\'s ...)', re: /\b(Japans|Germanys|Brazils|Indias|Nigerias|Uruguays|Eritreas|coals|Chinas|Britains)\b/ },
+  { l: 'Spelling slip (milion, aswell, Brasil, peoples ...)', re: /\b(milion|aswell|Brasil|peoples|alot|teh|recieve|seperate|definately|occured|untill|wich|becouse|beacuse|Atlanic|aorund|decreaseing)\b/i },
+  { l: 'Wrong word: "monotonously" means boringly. Use "steadily".', re: /monotonously/i },
+  { l: 'Start with a capital letter.', re: /^\s*[a-z]/ }
+];
+
+const CATS = [
+  { id: 'key', name: 'Key feature', blurb: 'One sentence naming the thing that matters most: the leader that changed, the biggest rise, the order that flipped. This is what your overviews were missing.' },
+  { id: 'fixov', name: 'Fix the overview', blurb: 'Each overview is weak: present tense, numbers, a list, or too vague. Rewrite it so it names the main pattern in the past tense with no numbers.' },
+  { id: 'proof', name: 'Proofread', blurb: 'The sentences contain your own recurring mistakes: apostrophes, articles, tense, typos, wrong words. Find them and rewrite.' },
+  { id: 'lang', name: 'Data language', blurb: 'Say the number precisely: fold, times, halved, percentage points, flat, dipped and recovered.' },
+  { id: 'expand', name: 'Add a sentence', blurb: 'Your Task 1 must reach 150 words. Add one sentence with a NEW comparison, not a repeat of what you already said.' },
+  { id: 'combine', name: 'Combine', blurb: 'Join the facts into one sentence with the linking pattern asked for.' },
+  { id: 'intro', name: 'Paraphrase', blurb: 'Write the Task 1 introduction in your own words. Do not copy the original.' },
+  { id: 'task2', name: 'Task 2 mini', blurb: 'Small Task 2 pieces: introduction, outline sentence, concession, topic sentence, explanation, conclusion.' }
+];
+
+const EX = [
+  // ---------- KEY FEATURE ----------
+  { cat: 'key', lvl: 1, title: 'Energy: the leader changed',
+    task: 'ONE sentence, 25 words max: which source was the largest in 1990, and which was the largest in 2020? Use the past tense. No percentages needed.',
+    data: T_ENERGY, min: 8, max: 25,
+    must: [NUM(1990), NUM(2020), { l: 'Names coal', re: /coal/i }, { l: 'Names gas', re: /gas/i }], not: [],
+    model: 'Coal was the largest energy source in 1990, but by 2020 gas had taken its place.',
+    tip: 'Name the old leader, then the new one. This is the first thing the examiner looks for.' },
+  { cat: 'key', lvl: 1, title: 'Energy: renewables',
+    task: 'ONE sentence, 22 words max: how did the position of renewables change between 1990 and 2020?',
+    data: T_ENERGY, min: 8, max: 22,
+    must: [NUM(1990), NUM(2020), { l: 'Names renewables', re: /renewable/i }, { l: 'Says smallest / lowest / least', re: /smallest|lowest|least|last/i }, { l: 'Says second', re: /second/i }], not: [],
+    model: 'Renewables moved from the smallest source in 1990 to the second largest in 2020.',
+    tip: 'A change of rank is a key feature: smallest to second largest says more than any figure.' },
+  { cat: 'key', lvl: 2, title: 'Teenagers: the new favourite',
+    task: 'ONE sentence, 25 words max: what was the most popular activity in 2000, and what had overtaken it by 2020?',
+    data: T_TEENS, min: 8, max: 25,
+    must: [NUM(2000), NUM(2020), { l: 'Names television / TV', re: /television|TV/i }, { l: 'Names video games', re: /video games/i }, { l: 'Uses overtook / overtaken / surpassed', re: OVERTAKE }], not: [],
+    model: 'Television was the most popular activity in 2000, but video games had overtaken it by 2020.',
+    tip: 'Past perfect ("had overtaken") for the earlier change, "by 2020" for the later date.' },
+  { cat: 'key', lvl: 2, title: 'Internet: order flipped',
+    task: 'ONE sentence, 25 words max: India and Nigeria changed places between 2010 and 2020. Give all four figures and show who overtook whom.',
+    data: T_INTERNET, min: 12, max: 25,
+    must: [NUM(10), NUM(11), NUM(47), NUM(36), { l: 'Uses overtook / surpassed', re: OVERTAKE }], not: [],
+    model: 'India had slightly lower internet use than Nigeria in 2010 (10% against 11%), but overtook it by 2020 with 47% against 36%.',
+    tip: 'Before and after, with "but" in the middle. Four figures, one sentence.' },
+  { cat: 'key', lvl: 3, title: 'Fixed lines: four countries, one sentence',
+    task: 'ONE sentence, 28 words max, NO numbers: give the direction of fixed-line subscriptions in each of the four countries (UK, Uruguay, India, Eritrea).',
+    data: T_FIXED, min: 12, max: 28,
+    must: [{ l: 'Names the UK', re: /\bUK\b/ }, { l: 'Names Uruguay', re: /Uruguay/ }, { l: 'Names India', re: /India/ }, { l: 'Names Eritrea', re: /Eritrea/ }],
+    not: [NO_NUMS],
+    model: 'Fixed-line subscriptions fell in the UK and India, rose slightly in Eritrea and ended roughly where they started in Uruguay.',
+    tip: 'Group countries that behaved the same: "fell in the UK and India".' },
+
+  // ---------- FIX THE OVERVIEW ----------
+  { cat: 'fixov', lvl: 1, title: 'Your own overview, rewritten',
+    task: 'Original: "Proportion of coal and oil decreases significantly, whereas proportions of renewables and gas as grew largely, proportion of nuclear rose aswell." Rewrite it in the past tense, with "Overall,", no numbers, 40 words max. ADD the key feature: gas replaced coal as the largest source.',
+    data: T_ENERGY, min: 18, max: 40,
+    must: [OVERALL, { l: 'Past tense for the fall (fell / declined / decreased)', re: /\b(fell|declined|decreased|dropped)\b/i }, { l: 'Says gas replaced / overtook coal / became the largest', re: /replaced|overtook|took over|taken|became the (largest|main|leading)|largest/i }],
+    not: [NO_NUMS, { l: 'No present tense "decreases / increases"', re: /\b(decreases|increases|rises|grows)\b/i }],
+    model: 'Overall, the proportions of coal and oil fell considerably, while those of gas, renewables and nuclear power rose. Gas replaced coal as the largest source of energy.',
+    tip: 'Past tense, no numbers, and one sentence about the biggest change.' },
+  { cat: 'fixov', lvl: 1, title: 'Too many numbers',
+    task: 'Original: "Overall, in 1990 coal was 38% and in 2020 gas was 36%, and oil went down from 27% to 12%." Rewrite as a real overview: NO numbers, 30 words max, starts with "Overall,".',
+    data: T_ENERGY, min: 12, max: 30,
+    must: [OVERALL, { l: 'Mentions coal', re: /coal/i }, { l: 'Mentions gas', re: /gas/i }], not: [NO_NUMS],
+    model: 'Overall, coal and oil became less important, while gas and renewables grew, and gas replaced coal as the main energy source.',
+    tip: 'Numbers belong in the body paragraphs. The overview says what happened, not how much.' },
+  { cat: 'fixov', lvl: 2, title: 'A list, not a pattern',
+    task: 'Original: "Overall, coal fell, oil fell, gas rose, nuclear rose and renewables rose." Group the items into TWO groups in ONE sentence, 25 words max, with a contrast word.',
+    data: T_ENERGY, min: 8, max: 25,
+    must: [OVERALL, { l: 'Contrast word (whereas / while / but / in contrast)', re: /whereas|while|but|in contrast|by contrast/i }, { l: 'Mentions renewables', re: /renewable/i }, { l: 'Mentions nuclear', re: /nuclear/i }],
+    not: [NO_NUMS],
+    model: 'Overall, coal and oil declined, whereas gas, nuclear power and renewables all increased.',
+    tip: 'Things that moved the same way go in the same clause.' },
+  { cat: 'fixov', lvl: 2, title: 'Present tense and a missing activity',
+    task: 'Original: "Overall, the video games rises and the television falls, and also the reading is falling." Rewrite in the past tense, 40 words max, "Overall,", no numbers. Cover all four activities.',
+    data: T_TEENS, min: 15, max: 40,
+    must: [OVERALL, { l: 'Mentions video games', re: /video games/i }, { l: 'Mentions television / TV', re: /television|TV/i }, { l: 'Mentions reading', re: /reading/i }, { l: 'Mentions sport', re: /sport/i }],
+    not: [NO_NUMS, { l: 'No present tense (rises / falls / is falling)', re: /\b(rises|falls|is falling|are falling)\b/i }],
+    model: 'Overall, time spent on video games rose substantially, whereas time spent on television and reading fell. Sport remained almost unchanged.',
+    tip: 'Check the table: four lines need four mentions. Sport stayed flat, so say so.' },
+  { cat: 'fixov', lvl: 3, title: 'Maps: too vague',
+    task: 'Original: "Overall, there were many changes in the town between 2000 and 2025." Rewrite so it names the kind of change, one thing that was replaced and one thing that stayed the same. 40 words max, no numbers.',
+    data: MAP_TXT, min: 20, max: 40,
+    must: [OVERALL, { l: 'Names the kind of change (more developed / commercial / built-up)', re: /developed|commercial|built.?up|urban|modern/i }, { l: 'Says what stayed the same', re: /remain|unchanged|same|stay/i }],
+    not: [NO_NUMS, { l: 'Not "many changes"', re: /many changes/i }],
+    model: 'Overall, the town became more developed, with the factory and part of the farmland replaced by apartments and a shopping centre, while the railway, Main Street and the park stayed the same.',
+    tip: '"Many changes" says nothing. "Became more developed" tells the examiner the pattern.' },
+
+  // ---------- PROOFREAD ----------
+  { cat: 'proof', lvl: 1, title: 'Apostrophes',
+    task: 'Rewrite correctly. 22 words max.',
+    src: 'Japans use of the internet rose to 93% in 2020, while Germanys rose to 92%.',
+    min: 12, max: 22,
+    must: [NUM(93), NUM(92), { l: 'Writes Japan\'s', re: /Japan['’]s/ }, { l: 'Writes Germany\'s', re: /Germany['’]s/ }],
+    not: [{ l: 'Fixed "Japans"', re: /Japans/ }, { l: 'Fixed "Germanys"', re: /Germanys/ }],
+    model: 'Japan\'s use of the internet rose to 93% in 2020, while Germany\'s rose to 92%.',
+    tip: 'Possession needs \'s. If you can say "the use of Japan", it takes an apostrophe.' },
+  { cat: 'proof', lvl: 1, title: 'Missing article',
+    task: 'Rewrite correctly. Fix the article and the missing "the". 22 words max.',
+    src: 'There was also increase in use of nuclear by 4 percentage points.',
+    min: 8, max: 22,
+    must: [NUM(4), { l: 'Writes "an increase"', re: /an increase/i }, { l: 'Keeps "percentage points"', re: /percentage points/i }],
+    not: [{ l: 'Fixed "also increase"', re: /also increase/i }, { l: 'Fixed "in use of"', re: /\bin use of\b/i }],
+    model: 'There was also an increase in the use of nuclear power, by 4 percentage points.',
+    tip: 'Singular countable nouns need a or the: "an increase", "the use".' },
+  { cat: 'proof', lvl: 1, title: 'Your typos',
+    task: 'Rewrite correctly. 30 words max. (Two typos from your own answer.)',
+    src: 'The total energy consumption rose from 480 milion tonnes of oil equivalent to 520 million tonnes, and the proportion of nuclear rose aswell.',
+    min: 15, max: 30,
+    must: [NUM(480), NUM(520)],
+    not: [{ l: 'Fixed "milion"', re: /milion/i }, { l: 'Fixed "aswell"', re: /\baswell\b/i }],
+    model: 'The total energy consumption rose from 480 million tonnes of oil equivalent to 520 million tonnes, and the proportion of nuclear power rose as well.',
+    tip: 'Read each word separately. "As well" is two words. "Million" has two Ls.' },
+  { cat: 'proof', lvl: 2, title: 'Almost four times',
+    task: 'Check the arithmetic: 38 divided by 9 is 4.2. Correct the claim. 15 words max.',
+    src: 'Coal decreased almost four times from 38% to 9%.',
+    min: 6, max: 15,
+    must: [NUM(38), NUM(9), { l: 'Says "more than fourfold" or "over four times"', re: /(more than|over) (four ?fold|four times)/i }],
+    not: [{ l: 'Removed "almost four"', re: /almost four/i }],
+    model: 'Coal fell more than fourfold, from 38% to 9%.',
+    tip: 'Below the number: "almost". Above it: "more than". 4.2 is above four.' },
+  { cat: 'proof', lvl: 2, title: 'Wrong word, wrong preposition',
+    task: 'Rewrite correctly. Fix "Between year", the wrong word and "peoples". 20 words max.',
+    src: 'Between year 2005 and 2015 the UK fixed-line subscriptions declined monotonously from 58 to 52 per 100 peoples.',
+    min: 10, max: 20,
+    must: [NUM(2005), NUM(2015), NUM(58), NUM(52), { l: 'Uses steadily / gradually / slowly', re: /steadily|gradually|slowly/i }],
+    not: [{ l: 'Fixed "Between year"', re: /Between year/i }, { l: 'Fixed "monotonously"', re: /monotonously/i }, { l: 'Fixed "peoples"', re: /peoples/i }],
+    model: 'Between 2005 and 2015, UK fixed-line subscriptions declined steadily from 58 to 52 per 100 people.',
+    tip: '"People" is already plural. "Monotonously" means boringly: use steadily.' },
+  { cat: 'proof', lvl: 2, title: 'Largely',
+    task: 'Rewrite with a better adverb. 16 words max.',
+    src: 'The proportion of renewables grew largely, from 5% to 29%.',
+    min: 6, max: 16,
+    must: [NUM(5), NUM(29), { l: 'Uses sharply / considerably / substantially / dramatically', re: /sharply|considerably|substantially|dramatically|significantly|rapidly|markedly/i }],
+    not: [{ l: 'Replaced "largely"', re: /largely/i }],
+    model: 'The proportion of renewables grew sharply, from 5% to 29%.',
+    tip: '"Largely" means mostly. For a big change use sharply, considerably, substantially.' },
+  { cat: 'proof', lvl: 3, title: 'Number or percentage?',
+    task: 'Rewrite correctly. Fix the verb forms, "number of" with a percentage, and the missing "the". 24 words max.',
+    src: 'The number of people who uses internet in Nigeria have rise from 11% to 36% between 2010 and 2020.',
+    min: 10, max: 24,
+    must: [NUM(11), NUM(36), NUM(2010), NUM(2020), { l: 'Uses percentage / proportion / share', re: /percentage|proportion|share/i }, { l: 'Uses a past verb (rose / increased / grew)', re: /\b(rose|increased|grew|climbed)\b/i }],
+    not: [{ l: 'Fixed "who uses"', re: /who uses/i }, { l: 'Fixed "have rise"', re: /have rise/i }, { l: 'Not "number of people" with a %', re: /number of people/i }],
+    model: 'The percentage of people using the internet in Nigeria rose from 11% to 36% between 2010 and 2020.',
+    tip: 'Use "number" for a count, "percentage" or "proportion" for a %.' },
+  { cat: 'proof', lvl: 3, title: 'In UK, had rising trend',
+    task: 'Rewrite correctly. Fix both article errors. 20 words max.',
+    src: 'In UK, mobile subscriptions had rising trend from 2005 to 2015.',
+    min: 8, max: 20,
+    must: [NUM(2005), NUM(2015), { l: 'Writes "in the UK"', re: /in the UK/i }],
+    not: [{ l: 'Fixed "In UK"', re: /In UK/ }, { l: 'Fixed "had rising trend"', re: /had rising trend/i }],
+    model: 'In the UK, mobile subscriptions followed a rising trend from 2005 to 2015.',
+    tip: '"The UK" always takes the. "A rising trend" needs a.' },
+
+  // ---------- DATA LANGUAGE ----------
+  { cat: 'lang', lvl: 1, title: 'More than ninefold',
+    task: 'ONE sentence, 22 words max: India\'s mobile subscriptions went from 9 to 82 per 100 people (9.1 times). Use "more than ninefold" or "more than nine times".',
+    data: T_MOBILE, min: 8, max: 22,
+    must: [NUM(9), NUM(82), { l: 'Uses "more than ninefold / nine times"', re: /(more than|over) (nine ?fold|nine times)/i }], not: [],
+    model: 'India\'s mobile subscriptions rose more than ninefold, from 9 to 82 per 100 people between 2005 and 2015.',
+    tip: 'Divide first: 82 / 9 = 9.1, which is just above nine, so "more than".' },
+  { cat: 'lang', lvl: 1, title: 'Almost doubled',
+    task: 'ONE sentence, 18 words max: Eritrea\'s mobile subscriptions went from 6 to 11 per 100 people (1.8 times). Use "almost doubled".',
+    data: T_MOBILE, min: 6, max: 18,
+    must: [NUM(6), NUM(11), { l: 'Uses "almost / nearly doubled"', re: /(almost|nearly) (doubled|twice)/i }], not: [],
+    model: 'Mobile subscriptions in Eritrea almost doubled, from 6 to 11 per 100 people.',
+    tip: '1.8 is just below 2, so "almost".' },
+  { cat: 'lang', lvl: 1, title: 'Halved',
+    task: 'ONE sentence, 20 words max: time spent reading went from 6 to 3 hours a week between 2000 and 2020. Use the verb "halved".',
+    data: T_TEENS, min: 6, max: 20,
+    must: [NUM(6), NUM(3), NUM(2000), NUM(2020), { l: 'Uses "halved"', re: /halved/i }], not: [],
+    model: 'Time spent reading halved, from 6 hours a week in 2000 to 3 in 2020.',
+    tip: '"Halved" is a verb: reading halved, not "reading was halved to".' },
+  { cat: 'lang', lvl: 2, title: 'Percentage points',
+    task: 'ONE sentence, 22 words max: Japan went from 78% to 93%. Give the rise in percentage points (15), and both years.',
+    data: T_INTERNET, min: 10, max: 22,
+    must: [NUM(78), NUM(93), NUM(15), NUM(2010), NUM(2020), { l: 'Says "percentage points"', re: /percentage points?/i }], not: [],
+    model: 'Japan\'s internet use rose by 15 percentage points between 2010 and 2020, from 78% to 93%.',
+    tip: 'The gap between two percentages is in points, not percent.' },
+  { cat: 'lang', lvl: 2, title: 'Flat, with one blip',
+    task: 'ONE sentence, 30 words max: sport stayed around 7 hours a week, with only a small rise to 8 in 2010. Use "remained", "stayed", or "hardly changed".',
+    data: T_TEENS, min: 12, max: 30,
+    must: [NUM(7), NUM(8), NUM(2010), { l: 'Says it stayed flat (remained / stayed / stable / hardly changed)', re: /remained|stayed|staying|stable|hardly changed|unchanged|steady|constant/i }], not: [],
+    model: 'Time spent on sport hardly changed, staying at around 7 hours a week throughout the period, apart from a small rise to 8 in 2010.',
+    tip: 'A flat trend is still a trend. Say it, and name the one exception.' },
+  { cat: 'lang', lvl: 3, title: 'Dipped, then recovered',
+    task: 'ONE sentence, 25 words max: Uruguay\'s fixed lines went 32, 28, 33 in 2005, 2010 and 2015. Describe the dip and the recovery with all three figures.',
+    data: T_FIXED, min: 12, max: 25,
+    must: [NUM(32), NUM(28), NUM(33), NUM(2010), NUM(2015), { l: 'Shows the sequence (then / before / recovered / rebounded)', re: /then|before|recovered|rebound|rose again/i }], not: [],
+    model: 'Uruguay\'s fixed-line subscriptions dipped from 32 to 28 per 100 people in 2010, then recovered to 33 in 2015.',
+    tip: 'Dip, then recovery: one verb each, one comma between.' },
+
+  // ---------- ADD A SENTENCE ----------
+  { cat: 'expand', lvl: 1, title: 'Energy: combined share',
+    task: 'You are under 150 words. Add ONE sentence, 25 words max, that gives the combined 2020 share of gas and renewables and compares it with 1990.',
+    data: T_ENERGY, min: 10, max: 25,
+    must: [NUM(65), NUM(25), { l: 'Mentions gas', re: /gas/i }, { l: 'Mentions renewables', re: /renewable/i }], not: [],
+    model: 'Together, gas and renewables supplied 65% of energy in 2020, compared with only 25% in 1990.',
+    tip: 'Add two figures: 36 + 29 = 65, and 20 + 5 = 25. A new comparison, not a repeat.' },
+  { cat: 'expand', lvl: 1, title: 'Energy: the total',
+    task: 'ONE sentence, 22 words max: give the total energy use and the rise as a percentage (about 8%).',
+    data: T_ENERGY, min: 10, max: 22,
+    must: [NUM(480), NUM(520), NUM(8)], not: [],
+    model: 'Total energy use rose by about 8%, from 480 to 520 million tonnes of oil equivalent.',
+    tip: '40 / 480 = 0.083, so "about 8%".' },
+  { cat: 'expand', lvl: 2, title: 'Teenagers: games against sport',
+    task: 'ONE sentence, 25 words max: compare video games and sport in 2020. Use "twice as".',
+    data: T_TEENS, min: 10, max: 25,
+    must: [NUM(14), NUM(7), NUM(2020), { l: 'Uses "twice as"', re: /twice as/i }], not: [],
+    model: 'By 2020, teenagers spent twice as long on video games (14 hours) as on sport (7 hours).',
+    tip: '"Twice as long as" has an "as" on each side.' },
+  { cat: 'expand', lvl: 2, title: 'Internet: the gap',
+    task: 'ONE sentence, 25 words max: the gap between the highest and lowest country was 72 points in 2010 (Germany 82, India 10) and 57 in 2020 (Japan 93, Nigeria 36). Say how it changed.',
+    data: T_INTERNET, min: 10, max: 25,
+    must: [NUM(72), NUM(57), { l: 'Says it narrowed / shrank / fell', re: /narrow|shrank|shrunk|smaller|fell|reduced|decreased/i }], not: [],
+    model: 'The gap between the highest and lowest users narrowed from 72 percentage points in 2010 to 57 in 2020.',
+    tip: 'A gap that shrinks is a trend too: narrowed.' },
+  { cat: 'expand', lvl: 3, title: 'Mobiles: who led when',
+    task: 'ONE sentence, 25 words max: the UK had the highest mobile figure in 2005 and Uruguay in 2015. Give both leading figures.',
+    data: T_MOBILE, min: 10, max: 25,
+    must: [NUM(102), NUM(152), NUM(2005), NUM(2015), { l: 'Names the UK', re: /\bUK\b/ }, { l: 'Names Uruguay', re: /Uruguay/ }], not: [],
+    model: 'The UK had the highest mobile figure in 2005 (102), but Uruguay led by 2015 (152 per 100 people).',
+    tip: 'Leader in the first year, leader in the last year: one sentence.' },
+
+  // ---------- COMBINE ----------
+  { cat: 'combine', lvl: 1, title: 'Respectively',
+    task: 'Join into ONE sentence using "respectively". 20 words max.',
+    src: 'The share of coal fell from 38% to 9%. The share of oil fell from 27% to 12%.',
+    min: 10, max: 20,
+    must: [NUM(38), NUM(27), NUM(9), NUM(12), { l: 'Uses "respectively"', re: /respectively/i }], not: [],
+    model: 'The shares of coal and oil fell from 38% and 27% to 9% and 12% respectively.',
+    tip: 'Keep the order the same in both lists: coal then oil.' },
+  { cat: 'combine', lvl: 1, title: 'Followed by',
+    task: 'ONE sentence, 25 words max, ranking the top three sources in 2020 with "followed by".',
+    src: 'In 2020 gas was 36%. Renewables were 29%. Nuclear power was 14%.',
+    min: 10, max: 25,
+    must: [NUM(36), NUM(29), NUM(14), { l: 'Uses "followed by"', re: /followed by/i }], not: [],
+    model: 'In 2020, gas was the largest source at 36%, followed by renewables at 29% and nuclear power at 14%.',
+    tip: 'A ranking in one sentence saves two.' },
+  { cat: 'combine', lvl: 2, title: 'Although',
+    task: 'ONE sentence, 30 words max, using "although". Show the change of leader.',
+    src: 'In 2005 the UK had 102 mobile subscriptions per 100 people and Uruguay had 37. In 2015 Uruguay had 152 and the UK had 127.',
+    min: 14, max: 30,
+    must: [NUM(102), NUM(37), NUM(152), NUM(127), { l: 'Uses although / even though / though', re: /although|even though|though/i }], not: [],
+    model: 'Although the UK began well ahead of Uruguay, with 102 subscriptions against 37, Uruguay finished higher, at 152 compared with 127.',
+    tip: '"Although" goes with the first fact; the second fact is the main clause.' },
+  { cat: 'combine', lvl: 2, title: 'Whereas with points',
+    task: 'ONE sentence, 20 words max, using "whereas". Compare the rises in percentage points.',
+    src: 'India\'s internet use rose by 37 percentage points. Japan\'s internet use rose by 15 percentage points.',
+    min: 8, max: 20,
+    must: [NUM(37), NUM(15), { l: 'Uses whereas / while', re: /whereas|while/i }, { l: 'Says "percentage points"', re: /percentage points/i }], not: [],
+    model: 'India\'s internet use rose by 37 percentage points, whereas Japan\'s rose by only 15.',
+    tip: 'Drop the repeated words in the second half: "whereas Japan\'s rose by only 15".' },
+
+  // ---------- PARAPHRASE ----------
+  { cat: 'intro', lvl: 1, title: 'Museums bar chart',
+    task: 'Paraphrase this introduction in 28 words or fewer. Keep both years.',
+    src: 'The bar chart shows the percentage of adults who visited a museum in five countries in 2010 and 2020.',
+    min: 12, max: 28,
+    must: [NUM(2010), NUM(2020)], not: [{ l: 'Not copied', re: /shows the percentage of adults/i }],
+    model: 'The bar chart compares the proportion of adults in five countries who went to a museum in 2010 and in 2020.',
+    tip: 'shows becomes compares, percentage becomes proportion, visited becomes went to.' },
+  { cat: 'intro', lvl: 2, title: 'Tourists table',
+    task: 'Paraphrase this introduction in 28 words or fewer. Keep both years.',
+    src: 'The table gives data on the number of tourists, in millions, who visited four European cities in 2005 and 2015.',
+    min: 12, max: 28,
+    must: [NUM(2005), NUM(2015)], not: [{ l: 'Not copied', re: /gives data on the number of tourists/i }],
+    model: 'The table compares how many tourists, in millions, visited four European cities in 2005 and in 2015.',
+    tip: 'Change the opening verb and the structure: "gives data on the number of" becomes "compares how many".' },
+  { cat: 'intro', lvl: 3, title: 'Computers line graph',
+    task: 'Paraphrase this introduction in 32 words or fewer. Keep both years.',
+    src: 'The line graph shows changes in the percentage of households with a computer and with internet access in a country between 1995 and 2015.',
+    min: 14, max: 32,
+    must: [NUM(1995), NUM(2015)], not: [{ l: 'Not copied', re: /shows changes in the percentage of households/i }],
+    model: 'The line graph illustrates how the proportion of households owning a computer or having internet access changed in one country from 1995 to 2015.',
+    tip: 'Turn "changes in the percentage" into "how the proportion ... changed".' },
+
+  // ---------- TASK 2 MINI ----------
+  { cat: 'task2', lvl: 1, title: 'Opinion essay: introduction',
+    task: 'Prompt: "Some people think governments should spend money on public transport rather than building new roads. To what extent do you agree?" Write the introduction in 50 words or fewer. Paraphrase the topic and give your opinion.',
+    min: 22, max: 50,
+    must: [{ l: 'States your opinion (I agree / I believe / I disagree)', re: /\bI\s+(\w+\s+)?(agree|disagree|believe|think|feel)/i }],
+    not: [{ l: 'Not copied', re: /governments should spend money on public transport/i }],
+    model: 'It is sometimes argued that public transport deserves more investment from governments than new roads. I largely agree with this view, because efficient trains and buses reduce congestion and pollution.',
+    tip: 'Sentence 1 paraphrases, sentence 2 gives your verdict and one reason.' },
+  { cat: 'task2', lvl: 1, title: 'Problem-solution: outline sentence',
+    task: 'Prompt: "In many cities, air pollution is a serious problem. What are the causes, and what solutions can be suggested?" Write ONE outline sentence, 30 words max, saying what the essay will cover.',
+    min: 12, max: 30,
+    must: [{ l: 'Mentions causes', re: /cause/i }, { l: 'Mentions solutions', re: /solution/i }, { l: 'Refers to the essay (essay / discuss / examine / outline)', re: /essay|discuss|examine|outline/i }], not: [],
+    model: 'This essay will examine the main causes of air pollution in cities, namely traffic and industry, and suggest practical solutions.',
+    tip: 'Name the two halves of the question: causes and solutions.' },
+  { cat: 'task2', lvl: 2, title: 'Advantages and disadvantages: concession',
+    task: 'Prompt: "Do the advantages of working from home outweigh the disadvantages?" Write ONE sentence, 30 words max, starting with "Although" or "While", that admits one disadvantage and says the advantages are greater.',
+    min: 15, max: 30,
+    must: [{ l: 'Starts with Although / While / Whereas', re: /^\s*(although|while|whereas|though)/i }, { l: 'Says advantages are greater (outweigh / greater / more important)', re: /outweigh|greater|more important|bigger|more significant|benefit/i }], not: [],
+    model: 'Although working from home can feel isolating, the time saved on commuting and the greater flexibility outweigh this drawback for most employees.',
+    tip: 'Concede first, then give the stronger point. It sounds balanced and still gives your side.' },
+  { cat: 'task2', lvl: 2, title: 'Topic sentence (Point)',
+    task: 'Write the first sentence of a body paragraph about why working from home saves money. 25 words max.',
+    min: 10, max: 25,
+    must: [{ l: 'Names the benefit (advantage / benefit / reason)', re: /advantage|benefit|reason|first|main/i }, { l: 'Mentions money / cost / saving', re: /money|cost|sav(e|ing)/i }], not: [],
+    model: 'One major advantage of working from home is that employees save money on travel, lunches and work clothes.',
+    tip: 'One sentence, one idea, and it names the reason.' },
+  { cat: 'task2', lvl: 2, title: 'Explanation sentence',
+    task: 'Example given: "For example, many commuters who switch to the metro leave their cars at home." Write the EXPLANATION sentence that follows, 25 words max, starting with "This means that", "As a result," or "Therefore,".',
+    min: 10, max: 25,
+    must: [{ l: 'Starts with This means that / As a result / Therefore', re: /^\s*(this means|as a result|therefore|consequently|this leads)/i }], not: [],
+    model: 'This means that fewer cars use the roads at rush hour, so journeys become faster for everyone.',
+    tip: 'Example, then explanation: what does the example prove?' },
+  { cat: 'task2', lvl: 3, title: 'Paraphrase the prompt',
+    task: 'Prompt: "Nowadays, many people spend more time on their phones than talking to others. Is this a positive or negative development?" Paraphrase it and state your view. 40 words max.',
+    min: 20, max: 40,
+    must: [{ l: 'States a view (positive / negative / harmful / worrying)', re: /negative|positive|harmful|beneficial|worrying/i }],
+    not: [{ l: 'Not copied', re: /spend more time on their phones than talking to others/i }, { l: 'Not copied opening', re: /Nowadays, many people spend/i }],
+    model: 'These days, a large number of people devote more time to their mobile phones than to conversations with others. This essay will argue that this trend is mostly negative.',
+    tip: 'Change every key word: nowadays, spend, phones, talking. Then say your view.' },
+  { cat: 'task2', lvl: 3, title: 'Conclusion',
+    task: 'You argued that governments should invest more in public transport than in roads. Write the conclusion, 50 words max. Start with "In conclusion," or "To sum up,". Give your opinion. No new ideas.',
+    min: 25, max: 50,
+    must: [{ l: 'Starts with In conclusion / To sum up', re: /^\s*(in conclusion|to sum up|to conclude)/i }, { l: 'States your opinion (I believe / I think / I agree)', re: /\bI (believe|think|agree|feel)|in my opinion/i }], not: [],
+    model: 'In conclusion, I believe that governments should invest more in public transport than in new roads, because it reduces congestion and pollution. Roads will always matter, but a good network of trains and buses serves more people.',
+    tip: 'Restate your verdict and one reason in new words. Do not start a new argument.' }
+];
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'ielts-micro-drills-2-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* storage unavailable */ } }
+
+  function wordCount(t) { var s = t.trim(); return s ? s.split(/\s+/).length : 0; }
+  function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function evaluate(ex, text) {
+    var n = wordCount(text);
+    var musts = (ex.must || []).map(function (m) { return { l: m.l, ok: n > 0 && m.re.test(text) }; });
+    var nots = (ex.not || []).map(function (m) { return { l: m.l, ok: n === 0 ? false : !m.re.test(text) }; });
+    var inRange = n >= ex.min && n <= ex.max;
+    var allOk = musts.every(function (m) { return m.ok; }) && nots.every(function (m) { return m.ok; });
+    var slips = n === 0 ? [] : SLIPS.filter(function (s) { return s.re.test(text); }).map(function (s) { return s.l; });
+    return { n: n, musts: musts, nots: nots, slips: slips, inRange: inRange, done: inRange && allOk };
+  }
+
+  var state = { cat: CATS[0].id };
+  var tabsEl = document.getElementById('tabs');
+  var listEl = document.getElementById('list');
+  var blurbEl = document.getElementById('blurb');
+  var cards = [];
+
+  function refreshHeader() {
+    var done = 0;
+    var perCat = {};
+    cards.forEach(function (c) {
+      var d = c.isDone ? 1 : 0;
+      done += d;
+      perCat[c.ex.cat] = perCat[c.ex.cat] || { d: 0, t: 0 };
+      perCat[c.ex.cat].d += d; perCat[c.ex.cat].t += 1;
+    });
+    document.getElementById('doneCount').textContent = done;
+    document.getElementById('totalCount').textContent = cards.length;
+    CATS.forEach(function (c) {
+      var b = document.getElementById('tab-' + c.id);
+      if (b) b.querySelector('.n').textContent = (perCat[c.id] ? perCat[c.id].d : 0) + '/' + (perCat[c.id] ? perCat[c.id].t : 0);
+    });
+  }
+
+  function buildCard(ex, idx) {
+    var card = el('section', 'card');
+    card.dataset.cat = ex.cat;
+    var levelTxt = ['', 'Easy', 'Medium', 'Hard'][ex.lvl];
+    var head = el('div', 'chead');
+    head.appendChild(el('span', 'num', '#' + (idx + 1)));
+    head.appendChild(el('span', 'ctitle', esc(ex.title)));
+    head.appendChild(el('span', 'tick', '✓ Done'));
+    head.appendChild(el('span', 'lvl', levelTxt + ' ' + '●'.repeat(ex.lvl) + '○'.repeat(3 - ex.lvl)));
+    card.appendChild(head);
+
+    card.appendChild(el('p', 'task', esc(ex.task)));
+    if (ex.src) {
+      var s = el('div', 'src', '<span>' + esc(ex.src) + '</span><small>Original: ' + wordCount(ex.src) + ' words</small>');
+      card.appendChild(s);
+    }
+    if (ex.data) { var d = el('div', 'datawrap', ex.data); card.appendChild(d); }
+
+    var ta = el('textarea');
+    ta.setAttribute('aria-label', 'Your answer for exercise ' + (idx + 1));
+    ta.setAttribute('spellcheck', 'true');
+    ta.placeholder = 'Type your answer here (' + ex.min + ' to ' + ex.max + ' words)';
+    ta.value = saved[idx] || '';
+    card.appendChild(ta);
+
+    var row = el('div', 'crow');
+    var counter = el('span', 'counter idle');
+    var msg = el('span', 'msg');
+    row.appendChild(counter); row.appendChild(msg);
+    card.appendChild(row);
+    var bar = el('div', 'bar', '<i></i>');
+    card.appendChild(bar);
+    var checks = el('ul', 'checks');
+    card.appendChild(checks);
+
+    var actions = el('div', 'actions');
+    var showBtn = el('button', 'btn', 'Show model answer');
+    showBtn.type = 'button';
+    var clearBtn = el('button', 'btn', 'Clear');
+    clearBtn.type = 'button';
+    actions.appendChild(showBtn); actions.appendChild(clearBtn);
+    card.appendChild(actions);
+
+    var model = el('div', 'model');
+    model.hidden = true;
+    model.innerHTML = '<p><b>Model answer</b> (' + wordCount(ex.model) + ' words)</p><p>' + esc(ex.model) + '</p><p class="meta">Tip: ' + esc(ex.tip) + ' Other correct answers exist.</p>';
+    card.appendChild(model);
+
+    var rec = { ex: ex, card: card, isDone: false };
+
+    function render() {
+      var r = evaluate(ex, ta.value);
+      counter.textContent = r.n + ' / ' + ex.max + ' words';
+      counter.className = 'counter';
+      bar.className = 'bar';
+      ta.classList.remove('over');
+      msg.className = 'msg';
+      var pct = Math.min(100, Math.round(r.n / ex.max * 100));
+      bar.firstChild.style.width = pct + '%';
+      if (r.n === 0) { counter.classList.add('idle'); msg.textContent = 'Limit: ' + ex.max + ' words (minimum ' + ex.min + ').'; }
+      else if (r.n > ex.max) {
+        counter.classList.add('over'); bar.classList.add('over'); ta.classList.add('over'); msg.classList.add('over');
+        msg.textContent = '▲ ' + (r.n - ex.max) + ' over the limit. Cut ' + (r.n - ex.max) + '.';
+        bar.firstChild.style.width = '100%';
+      } else if (r.n < ex.min) {
+        counter.classList.add('low'); bar.classList.add('low');
+        msg.textContent = (ex.min - r.n) + ' more word' + (ex.min - r.n === 1 ? '' : 's') + ' needed (minimum ' + ex.min + ').';
+      } else { counter.classList.add('good'); msg.textContent = (ex.max - r.n) + ' word' + (ex.max - r.n === 1 ? '' : 's') + ' to spare.'; }
+
+      checks.innerHTML = '';
+      r.musts.concat(r.nots).forEach(function (c) {
+        var li = el('li', c.ok ? 'yes' : 'no');
+        li.innerHTML = '<span class="m">' + (c.ok ? '✓' : '○') + '</span><span>' + esc(c.l) + '</span>';
+        checks.appendChild(li);
+      });
+      r.slips.forEach(function (l) {
+        var li = el('li', 'warn');
+        li.innerHTML = '<span class="m">!</span><span>' + esc(l) + '</span>';
+        checks.appendChild(li);
+      });
+      rec.isDone = r.done;
+      card.classList.toggle('done', r.done);
+      saved[idx] = ta.value;
+      persist();
+      refreshHeader();
+    }
+    ta.addEventListener('input', render);
+    showBtn.addEventListener('click', function () {
+      model.hidden = !model.hidden;
+      showBtn.textContent = model.hidden ? 'Show model answer' : 'Hide model answer';
+    });
+    clearBtn.addEventListener('click', function () { ta.value = ''; render(); ta.focus(); });
+    rec.render = render;
+    return rec;
+  }
+
+  EX.forEach(function (ex, i) { var rec = buildCard(ex, i); cards.push(rec); listEl.appendChild(rec.card); });
+
+  function show(catId) {
+    state.cat = catId;
+    var cat = CATS.filter(function (c) { return c.id === catId; })[0];
+    blurbEl.textContent = cat.blurb;
+    cards.forEach(function (c) { c.card.hidden = c.ex.cat !== catId; });
+    CATS.forEach(function (c) { document.getElementById('tab-' + c.id).setAttribute('aria-selected', String(c.id === catId)); });
+    try { localStorage.setItem(KEY + '-tab', catId); } catch (e) { /* ignore */ }
+  }
+
+  CATS.forEach(function (c) {
+    var b = el('button', 'tab', esc(c.name) + '<span class="n">0/0</span>');
+    b.id = 'tab-' + c.id; b.type = 'button'; b.setAttribute('role', 'tab');
+    b.addEventListener('click', function () { show(c.id); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    tabsEl.appendChild(b);
+  });
+
+  cards.forEach(function (c) { c.render(); });
+  var startTab = CATS[0].id;
+  try { var t = localStorage.getItem(KEY + '-tab'); if (t && CATS.some(function (c) { return c.id === t; })) startTab = t; } catch (e) { /* ignore */ }
+  show(startTab);
+
+  // stopwatch
+  var tText = document.getElementById('timerText');
+  var tBtn = document.getElementById('timerBtn');
+  var tReset = document.getElementById('timerReset');
+  var secs = 0, handle = null;
+  function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+  tBtn.addEventListener('click', function () {
+    if (handle) { clearInterval(handle); handle = null; tBtn.textContent = 'Start timer'; }
+    else { handle = setInterval(function () { secs++; tText.textContent = fmt(secs); }, 1000); tBtn.textContent = 'Pause'; }
+  });
+  tReset.addEventListener('click', function () {
+    if (handle) { clearInterval(handle); handle = null; }
+    secs = 0; tText.textContent = '00:00'; tBtn.textContent = 'Start timer';
+  });
+})();
+</script>
+</body>
+</html>

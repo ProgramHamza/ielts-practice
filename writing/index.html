@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing tasks | IELTS Practice</title>
+<meta name="description" content="Eleven full IELTS Academic writing tasks with timer, word counter, model answers and self-marking.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<script src="../assets/nav.js"></script>
+<div class="wrap">
+  <h1>Writing tasks</h1>
+  <p class="sub">Each task has a timer, a live word counter, slip warnings for common mistakes, a self-check list, a model answer and a self-marking panel. Do them under test conditions.</p>
+
+  <h2 id="task1">Task 1: describe the data (20 minutes, 150 to 190 words)</h2>
+  <div class="grid" id="list1"></div>
+
+  <h2 id="task2">Task 2: the essay (40 minutes, 250 words or more)</h2>
+  <div class="grid" id="list2"></div>
+
+  <p class="note" style="margin-top:20px">Want a printable version of Task 1? See the <a href="../downloads/">Task 1 practice pack (PDF)</a>. Want to warm up first? Try the <a href="../drills/">short drills</a>.</p>
+  <footer class="site">Status chips show what you have saved in this browser. Clearing your browser data clears them.</footer>
+</div>
+<script src="tasks.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  function card(t) {
+    var s = IP.store.get('ielts-practice-v1:' + t.id, null);
+    var words = s && s.essay ? IP.wordCount(s.essay) : 0;
+    var isNew = /\(new\)/.test(t.kind);
+    var kind = t.kind.replace(/\s*\(new\)/, '');
+    var min = t.type === 'task1' ? 150 : 250;
+    var dots = '●'.repeat(t.level) + '○'.repeat(3 - t.level);
+    var a = document.createElement('a');
+    a.className = 'card';
+    a.href = 'task.html?id=' + encodeURIComponent(t.id);
+    a.innerHTML = '<h3>' + IP.esc(t.title) + '</h3><p class="note">' + IP.esc(kind) + '</p>' +
+      '<div class="chips"><span class="chip lvl">' + dots + '</span>' +
+      (isNew ? '<span class="chip new">New</span>' : '') +
+      (words ? '<span class="chip' + (words >= min ? ' done' : '') + '">Written: ' + words + ' words</span>' : '') + '</div>';
+    return a;
+  }
+  var l1 = document.getElementById('list1'), l2 = document.getElementById('list2');
+  TASKS.forEach(function (t) { (t.type === 'task1' ? l1 : l2).appendChild(card(t)); });
+})();
+</script>
+</body>
+</html>
